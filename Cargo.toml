@@ -1,0 +1,19 @@
+[package]
+name = "fjell-cache"
+description = "A scoped read-through cache with bounded capacity, expiry and write invalidation."
+version = "0.1.0-alpha.1"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/fjellgrunn/rust-cache"
+publish = false
+include = ["src/**", "tests/**", "fixtures/**", "docs/**", "AGENTS.md", "LICENSE", "README.md", "Cargo.toml", "Cargo.lock"]
+
+
+[dependencies]
+fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "8144ad7eb88e73355369874c2d8804a535d7ad74" }
+fjell-core = { git = "https://github.com/fjellgrunn/rust-core", rev = "933b8392ed0484910da5042ee950748f335bf53f" }
+
+
+[dev-dependencies]
+fjell-lib = { git = "https://github.com/fjellgrunn/rust-lib", rev = "7fbb68527eb92a17932a58b4f026c9918487a589" }
