@@ -1,4 +1,10 @@
+[![Fjell Cache · Rust. Fresh reads and invalidation.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-cache.jpg)](https://getfjell.com/cache.html?language=rust)
+
+[Field guide](https://getfjell.com/cache.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-cache) · [Connections](https://getfjell.com/architecture.html?language=rust#part-cache) · [Playbook](https://github.com/fjellgrunn/rust-cache/blob/9492e15725e1e73d728e43e8f84a36f7ad71031f/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell cache for Rust
+
+> Reuse reads within a single scope. Test an initial miss, a hit, a failed read and a clean retry. Clear the session before changing readers.
 
 **Source preview · Rust 1.89+ · Apache-2.0**
 
