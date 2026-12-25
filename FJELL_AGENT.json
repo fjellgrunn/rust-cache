@@ -1,0 +1,60 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-cache",
+  "title": "Application cache",
+  "role": "cache",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-cache",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.",
+    "skip": "A single read or a value that must always reflect the latest committed state can go directly to the authority.",
+    "boundary": "A miss, an expired value and an outage have different meanings. Neither an outage nor an eviction proves that the record was deleted."
+  },
+  "integration": {
+    "surface": [
+      "Cache"
+    ],
+    "approach": "Wrap one reader with a Duration and bounded capacity. Import the matching Reader trait. Check invalidation on uncertain writes and ensure the cache instance cannot outlive the grant it serves.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Wrap a counting reader. Use two reads of A/0, a write, invalidation and another read. Repeat the same local ID as a different principal.",
+    "accept": "With a valid cached value the second read avoids a load. After invalidation the returned amount reflects the update.",
+    "reject": "Warm the cache as A, start another read, then remove access before it returns and request the same address as B. The old value must not appear. Also force a failed load followed by a clean retry.",
+    "report": "Show a timeline of reads, invalidations and source calls. Omit principal identifiers and raw cache keys from logs."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-cache",
+    "revision": "9492e15725e1e73d728e43e8f84a36f7ad71031f",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "2ffb92da82b2e348df8b3128549030ea20d2af48b343761a58a58e53005bb139",
+    "url": "https://github.com/fjellgrunn/rust-cache/blob/9492e15725e1e73d728e43e8f84a36f7ad71031f/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-lib",
+    "rust-client-api",
+    "providers"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
