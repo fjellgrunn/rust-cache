@@ -1,14 +1,26 @@
-[![Fjell Cache · Rust. Fresh reads and invalidation.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-cache.jpg)](https://getfjell.com/cache.html?language=rust)
+# fjell-cache · Rust
 
-[Field guide](https://getfjell.com/cache.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-cache) · [Connections](https://getfjell.com/architecture.html?language=rust#part-cache) · [Playbook](https://github.com/fjellgrunn/rust-cache/blob/9492e15725e1e73d728e43e8f84a36f7ad71031f/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Cache reads in a bounded scope with expiry. Keep the backing reader authoritative and invalidate cached entries when the underlying record changes.
 
-# Fjell cache for Rust
+[Source preview 0.1.0-alpha.1](https://github.com/fjellgrunn/rust-cache/tree/9492e15725e1e73d728e43e8f84a36f7ad71031f) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Reuse reads within a single scope. Test an initial miss, a hit, a failed read and a clean retry. Clear the session before changing readers.
+## Reuse a read safely
 
-**Source preview · Rust 1.89+ · Apache-2.0**
+Keep an instance within one authorization scope. Read the same complete key twice, update the record through the store and read it again. Invalidate stale entries after writes and separate the cache from the authoritative store.
 
-A scoped read-through cache with bounded capacity, expiry and write invalidation.
+**Public API** · `Cache`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`.
+
+```toml
+fjell-cache = { git = "https://github.com/fjellgrunn/rust-cache", rev = "9492e15725e1e73d728e43e8f84a36f7ad71031f" }
+```
+
+[API reference](https://getfjell.com/cache.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-cache) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-cache)
+
+## Implementation details
 
 Keep an instance per principal and projection. A cache miss asks its backing reader
 for the complete typed key. Hits update recency without extending the original lifetime.
@@ -28,7 +40,7 @@ when its source supports it. Call `invalidate(&key)` or `clear()`.
 ## Component boundary
 
 - Cargo crate `fjell-cache` exposes `fjell_cache`. See the [implementation](src/lib.rs) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/rust-types) · [core](https://github.com/fjellgrunn/rust-core)
+- Related libraries · [types](https://github.com/fjellgrunn/rust-types) · [core](https://github.com/fjellgrunn/rust-core)
 - The [component guide](https://getfjell.com/cache.html) compares roles across languages. The [Rust integration repository](https://github.com/fjellgrunn/rust) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
